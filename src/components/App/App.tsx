@@ -1,50 +1,16 @@
 import { useState } from 'react'
 import { useDebouncedCallback } from 'use-debounce'
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
-import ReactPaginateModule from 'react-paginate'
-import type { ReactPaginateProps } from 'react-paginate'
-import type { ComponentType } from 'react'
+
 import { fetchNotes } from '../../services/noteService'
 import NoteList from '../NoteList/NoteList'
 import NoteModal from '../Modal/Modal'
 import NoteForm from '../NoteForm/NoteForm'
 import SearchBox from '../SearchBox/SearchBox'
 import css from './App.module.css'
+import Pagination from '../Pagination/Pagination'
 
 // Pagination
-type ModuleWithDefault<T> = { default: T }
-
-const ReactPaginate = (
-	ReactPaginateModule as unknown as ModuleWithDefault<
-		ComponentType<ReactPaginateProps>
-	>
-).default
-
-interface PaginationProps {
-	totalPages: number
-	currentPage: number
-	onPageChange: (nextPage: number) => void
-}
-
-function Pagination({
-	totalPages,
-	currentPage,
-	onPageChange,
-}: PaginationProps) {
-	return (
-		<ReactPaginate
-			pageCount={totalPages}
-			pageRangeDisplayed={5}
-			marginPagesDisplayed={1}
-			onPageChange={({ selected }) => onPageChange(selected + 1)}
-			forcePage={currentPage - 1}
-			containerClassName={css.pagination}
-			activeClassName={css.active}
-			nextLabel='→'
-			previousLabel='←'
-		/>
-	)
-}
 
 function Loader({ text = 'Loading notes...' }: { text?: string }) {
 	return <p className={css.loader}>{text}</p>
