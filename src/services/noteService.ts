@@ -12,6 +12,7 @@ export interface NotesHttpResponse {
 export interface FetchNotesParams {
 	search: string
 	page: number
+	perPage: number
 }
 
 export const fetchNotes = async (
@@ -19,7 +20,11 @@ export const fetchNotes = async (
 ): Promise<NotesHttpResponse> => {
 	try {
 		const response = await axios.get<NotesHttpResponse>(BASE_URL, {
-			params: { search: noteParams.search, page: noteParams.page },
+			params: {
+				search: noteParams.search,
+				page: noteParams.page,
+				perPage: noteParams.perPage,
+			},
 			headers: {
 				accept: 'application/json',
 				Authorization: `Bearer ${noteKey}`,
@@ -61,7 +66,7 @@ export const createNote = async (noteData: CreateNoteParams): Promise<Note> => {
 
 export const deleteNote = async (id: string): Promise<Note> => {
 	try {
-		const deleteResponse = await axios.delete<Note>(`BASE_URL/${id}`, {
+		const deleteResponse = await axios.delete<Note>(`${BASE_URL}/${id}`, {
 			headers: {
 				accept: 'application/json',
 				Authorization: `Bearer ${noteKey}`,
